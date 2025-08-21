@@ -31,7 +31,6 @@ case "$unit" in
         if [[ "$value" == "1" ]]; then
             freq="daily"
         else
-            # every N days at midnight
             freq="*/$value 00:00:00"
         fi
     ;;
@@ -66,11 +65,10 @@ Persistent=true
 WantedBy=timers.target
 EOF
 
-
-systemctl daemon-reexec
 systemctl daemon-reload
 
 systemctl enable ${serviceName}.service
 systemctl enable ${serviceName}.timer
+
 systemctl start ${serviceName}.service
 systemctl start ${serviceName}.timer
