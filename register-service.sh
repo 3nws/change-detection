@@ -1,6 +1,7 @@
 #!/usr/bin/bash
 
 echo Enter a name for the service: && read serviceName
+echo Enter user for the service: && read user
 echo Enter URL to track: && read url
 echo CSS Selector: && read cssSelector
 echo Frequency: && read frequency
@@ -46,8 +47,9 @@ Description=${serviceName} service
 
 [Service]
 Type=oneshot
-WorkingDirectory=/home/user/${serviceName}
-ExecStart=/home/user/${serviceName}/venv/bin/python3 /home/user/${serviceName}/main.py -u "${url}" -s "${cssSelector}" ${extraArgs}
+User=${user}
+WorkingDirectory=/home/${user}/${serviceName}
+ExecStart=/home/${user}/${serviceName}/venv/bin/python3 /home/${user}/${serviceName}/main.py -u "${url}" -s "${cssSelector}" ${extraArgs}
 
 [Install]
 WantedBy=multi-user.target
