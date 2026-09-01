@@ -14,7 +14,7 @@ from typing_extensions import Annotated
 
 
 session = requests.session()
-
+session.headers.update({ 'User-Agent': 'PostmanRuntime/7.32.3' })
 
 def get_field(url, selector):
     res = session.get(url)
